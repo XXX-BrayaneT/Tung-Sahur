@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tung Tung Tung Tung Sahuuuuh vs Bombardilocrocadilo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
+
+
+        :root {
+            --bg-color: #121212;
+            --primary-color: #4caf50;
+            --secondary-color: #81c784;
+            --accent-color: #ff5722;
+            --text-color: #e0e0e0;
+            --panel-bg: #1e1e1e;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html, body {
+            margin: 0; padding: 0; height: 100%; overflow: hidden;
+            background-image: url(bg.png);
+            background-attachment: fixed;
+            background-size: contain;
+            font-family: 'Luckiest Guy', cursive, sans-serif;
+            user-select: none;
+            color: #064663;
+        }
+
+        #game-container {
+            position: relative;
+            width: 100vw; height: 100vh;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+        
+        canvas {
+            background: url('bg4.jpg')  content-box ;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: absolute;
+            width: 100%; height: 100%;
+            border: 4px solid #064663;
+            border-radius: 15px;
+            box-shadow: 0 0 30px #ff5722aa inset;
+            display: block;
+        }
+
+
+        /* de voorscherm */
+
+        .overlay {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ffcc80cc;
+            padding: 40px 50px;
+            border-radius: 20px;
+            border: 6px solid #ff5722;
+            box-shadow: 0 0 24px #ff5722dd;
+            text-align: center;
+            z-index: 50;
+        }
+        .overlay h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #bf360c;
+            text-shadow: 2px 2px #fbe9e7;
+        }
+        
+        .overlay p {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 15px 0 30px;
+            color: #bf360c;
+            text-shadow: 1px 1px #fbe9e7;
+        }
+        .overlay button {
+            font-family: 'Luckiest Guy', cursive, sans-serif;
+            font-size: 2rem;
+            padding: 15px 45px;
+            background: #bf360c;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            box-shadow: 0 0 18px #ef6c00cc;
+            transition: background 0.3s ease;
+            cursor: pointer;
+        }
+        .overlay button:hover {
+            background: #f4511e;
+            box-shadow: 0 0 30px #ff6f00cc;
+        }
+
+        
+        /* info kader */
+        #info {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            text-shadow: 2px 2px #ffa726cc;
+            color: #bf360c;
+            user-select: none;
+            z-index: 30;
+        }
+
+        #score {
+            margin-bottom: 6px;
+        }
+
+        #levens {
+            color: #ef6c00;
+        }
+
+        /* Tung Tung Tung text for shooting */
+
+        #tung-text {
+            position: absolute;
+            font-family: 'Luckiest Guy', cursive, sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: #bf360c;
+            text-shadow: 3px 3px #fbc02d;
+            animation: tungFade 1000ms ease forwards;
+            pointer-events: none;
+            user-select: none;
+            opacity: 0;
+            z-index: 40;
+        }
+
+        @keyframes tungFade {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-40px) scale(1.4);
+            }
+        }
+
+
+        /* Pause knop */
+
+        #pause-btn {
+            position: fixed;
+            top: 18px; right: 18px;
+            z-index: 35;
+            background: #bf360c;
+            border: none;
+            border-radius: 50%;
+            width: 50px; height: 50px;
+            font-size: 28px;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 0 12px #fbc02daa;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        #pause-btn:hover, #pause-btn:focus {
+            background: #f4511e;
+            outline: none;
+            box-shadow: 0 0 20px #fbc02dff;
+        }
+
+        
+        /* Mobile Controler */
+
+        #mobile-controls {
+            display: none;
+        }
+
+        @media (max-width: 600px) 
+        {
+            #mobile-controls {
+                display: flex;
+                position: fixed;
+                bottom: 18px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 85vw;
+                max-width: 480px;
+                justify-content: space-evenly;
+                align-items: center;
+                z-index: 36;
+                user-select: none;
+            }
+
+
+            #btn-shoot {
+                background: #bf360c;
+                border-radius: 50%;
+                width: 70px;
+                height: 70px;
+                font-family: 'Luckiest Guy', cursive, sans-serif;
+                font-size: 2rem;
+                font-weight: 900;
+                color: white;
+                box-shadow: 0 0 25px #fbc02daa;
+                cursor: pointer;
+                transition: background 0.3s ease;
+                user-select: none;
+            }
+
+            #btn-shoot:active {
+                background: #f4511e;
+                box-shadow: 0 0 30px #fbc02dff;
+            }
+
+            #joystick {
+                width: 85px;
+                height: 85px;
+                background: #fbc02d33;
+                border-radius: 50%;
+                border: 3px solid #bf360c88;
+                position: relative;
+                touch-action: none;
+                box-shadow: 0 0 22px #bf360ccc;
+            }
+
+            #joystick-inner {
+                width: 40px;
+                height: 40px;
+                background: #bf360c;
+                border-radius: 50%;
+                position: absolute;
+                top: 22px;
+                left: 22px;
+                box-shadow:
+                    0 0 12px #bf360cdd,
+                    inset 0 0 12px #fb8c0022;
+                transition: top 0.1s, left 0.1s;
+            }              
+        }
+
+
+
+
+           /* *************************************************************** */
+
+
+
+
+
+
+
+           /* Responsive */
+
+        @media (max-width: 480px) {
+            #info-panel {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }  
+            
+
+        
+        /* Scoreboard */
+        #scoreboard {
+            margin-top: 24px;
+            width: 100%;
+            max-width: 81%;
+            margin: 0 auto;
+            max-height: 100% ;
+            background: var(--panel-bg);
+            border-radius: 12px;
+            box-shadow: 0 0 18px rgba(129,199,132,0.5);
+            padding: 16px 24px;
+            color: var(--text-color);
+        }
+
+        #scoreboard h2 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            text-align: center;
+            font-weight: 700;
+        }
+        #score-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        #score-list table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        #score-list th, #score-list td {
+            padding: 8px 12px;
+            text-align: left;
+        }
+        #score-list th {
+            border-bottom: 2px solid var(--primary-color);
+        }
+        #score-list tr:nth-child(even) {
+            background: #b62020;
+        } 
+        
+
+        #endgame-message {
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+        }
+
+        .endgame-btn:hover {
+            background: var(--accent-color);
+        }
+
+
+
+            /* Info panel (score, time, player) */
+        #info-panel {
+
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            font-size: 1.2rem;
+            margin-top: 12px;
+            user-select: none;
+        }
+
+        /* Overlay for name input */
+        #name-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            opacity: 0.95;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+
+        }
+        #name-overlay > div {
+            background: var(--panel-bg);
+            background-color: #ab198b;
+            padding: 24px 32px;
+            border-radius: 12px;
+            box-shadow: 0 0 18px rgba(31, 20, 236, 0.907);
+            text-align: center;
+            width: 90%;
+            max-width: 360px;
+        }
+        #name-overlay label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        #name-input {
+            width: calc(100% - 24px);
+            padding: 10px 12px;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+        }
+
+        #name-submit {
+            margin-top: 16px;
+            background: var(--primary-color);
+            color: var(--bg-color);
+            font-weight: 700;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        #name-submit:hover {
+            background: var(--secondary-color);
+        }
+
+
+    </style>
+
+
+</head>
+
+<body>
+
+        <!-- Écran de saisie du nom -->
+
+        <div id="name-screen" style="
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        ">
+
+            <div style="
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                text-align: center;
+                max-width: 400px;
+            ">
+                <h2>Entrez votre nom</h2>
+                <input type="text" id="player-name-input" placeholder="Votre pseudo..." style="
+                    padding: 10px;
+                    font-size: 1.2em;
+                    width: 100%;
+                    margin: 15px 0;
+                    text-align: center;
+                ">
+                <button id="start-game-btn" style="
+                    padding: 10px 25px;
+                    font-size: 1.1em;
+                    background: #4CAF50;
+                    color: white;
+                    border: none;
+                    border-radius: 5px;
+                    cursor: pointer;
+                ">Commencer</button>
+            </div>
+        </div>
+
+        <!-- Cache le menu principal au début -->
+
+        <div id="main-menu" style="display: none;">
+
+            <!-- Ton menu principal actuel ici... -->
+
+
+
+                                    <div id="start-screen" class="overlay" role="dialog" aria-modal="true" aria-labelledby="start-title" tabindex="0">
+                            <h1 id="start-title">Tung Tung Tung Tung Sahuuuuh !</h1>
+                            <button id="start-button" aria-label="Commencer le combat">Start  !</button>
+
+                    
+                            
+
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px;">
+
+                                <div style="background-color: #ffcc80; padding: 10px; border-radius: 8px; text-align: center;">
+
+                                    <h2>Scores enregistré</h2>
+
+                                    <div id="scoreboard">
+                                        <div id="score-list">
+
+                                        <table>
+
+                                            <thead>
+                                            <tr><th>Nom</th><th>Score</th><th>Temps</th></tr>
+                                            </thead>
+
+                                            <tbody id="score-tbody">
+                                                <tr>
+                                                    <td colspan="3" style="text-align: center; color: #bf360c;">Aucun score enregistré</td>
+                                                </tr>
+                                            <!-- Placeholder for scores -->
+
+
+                                            <!-- Scores go here -->
+
+                                            </tbody>
+
+                                        </table>
+                                        </div>
+                                    </div>                    
+
+                            
+                                </div>
+
+
+                                <div style="background-color: #ffcc80; padding: 10px; border-radius: 8px; text-align: center;">
+
+                                    <h3> sound on / off </h3>
+
+                                    <input type="checkbox" id="sound_mute" checked>
+                                    <label for="sound-toggle">Geluid anzeten</label>
+                            
+                                </div>
+
+                                <div style="background-color: #ffcc80; padding: 10px; border-radius: 8px; text-align: center;">
+
+                                    <h3> Gebruik de toetsen</h3>
+                                    <input type="range" id="sound-volume" min="0" max="1" step="0.1" value="0.5">
+
+                                </div>
+
+
+                                <div style="background-color: #ffcc80; padding: 10px; border-radius: 8px; text-align: center;">
+
+                                    <h3>Kies jouw speler</h3>
+
+                                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px;">
+
+                                        <div>
+
+                                            <label for="character1" style="cursor: pointer;">
+
+                                                <img src="brayane.png" alt="Personnage 1" class="character-image" width="70">
+
+                                                <br>
+
+                                                <input type="radio" name="character" id="character1" onclick="selectCharacter(1)" checked> <br>
+
+                                                x x x Brayane
+                                            </label>
+
+                                        </div>
+
+                                        <div>
+
+                                            <label for="character2" style="cursor: pointer;">
+
+                                                <img src="img2.png" alt="Personnage 2" class="character-image" width="70">
+
+                                                <br>
+
+                                                <input type="radio" name="character" id="character2" onclick="selectCharacter(2)"> <br>
+
+                                                Blue blue blue BOB
+
+                                            </label>
+
+                                        </div>
+
+                                        <div>
+
+                                            <label for="character3" style="cursor: pointer;">
+
+                                                <img src="img3.png" alt="Personnage 3" class="character-image" width="70">
+
+                                                <br>
+
+                                                <input type="radio" name="character" id="character3" onclick="selectCharacter(3)"> <br>
+
+                                            tung tung tung sahur
+
+                                            </label>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+
+                                <div style="background-color: #ffab91; padding: 10px; border-radius: 8px; text-align: center; margin-top: 10px;">
+                                    
+                                    <h3>🎮 Instructies</h3>
+
+                                    🚫 Vermijd de Bombardilocrocadilo!<hr>
+                                    ✅ Raak de doelen om punten te scoren<hr>
+                                    🕹️ Blijf zo lang mogelijk in leven
+
+                                </div>
+
+                                <div style="background-color: #ffcc80; padding: 10px; border-radius: 8px; text-align: center;">
+
+                                    <h3>🎮 Instructies</h3>
+
+                                    🔼⬇️⬅️➡️ : verplaatsen met de pijltjestoetsen<hr>
+                                    ZQSD : bewegen (toetsenbord)<hr>
+                                    🔫 Spatie / Enter / 🖱️ : schieten<hr>
+
+                                </div>
+
+                                <div style="background-color: #ffab91; padding: 10px; border-radius: 8px; text-align: center;">
+
+                                    <h3>🎮 Instructies</h3>
+
+                                    ⇧ Shift : snelheid + schieten<hr>
+                                    ⌨️ X / C / V : snelheid (X ×2, C normaal, V ×0.5)<hr>
+                                    ⏸️ P of Esc : pauze<hr>
+                                    🎮 Joystick : mobiel
+
+                                </div>                
+                                
+
+
+                                
+                            </div>
+
+                    
+                            <!-- Audio elements -->
+
+                                <audio id="shoot-sound" src="shoot.mp3" preload="auto"></audio>
+                                <audio id="explosion-sound" src="explosion.mp3" preload="auto"></audio>
+                                <audio id="background-music" src="background.mp3" preload="auto" loop></audio>
+                                <audio id="crash-sound" src="crash.mp3" preload="auto"></audio>
+
+
+
+            <!-- Ajoute ici le reste de ton menu principal -->
+        </div>
+
+
+
+
+
+<!-- 
+    <div id="game-container">
+
+
+        <div id="name-overlay">
+            <div>
+                <label for="name-input">Write your naam here :</label>
+                <input id="name-input" type="text" maxlength="20" autocomplete="off" placeholder="Your name" />
+                <button id="name-submit" disabled>Begin</button>
+            </div>
+        </div>        -->
+
+        
+
+
+        <!--          -->
+
+
+        <canvas id="game-canvas" tabindex="0" aria-label="Zone de jeu"></canvas>
+
+        
+
+        <div id="endgame-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="gameover-title" tabindex="0" style="display:none;">
+
+            <h1 id="gameover-title">Game Over !</h1>
+            <div id="endgame-message"></div>
+            <div class="endgame-btns">            
+            <p>Ta score: <span id="final-score">0</span></p>
+            <button id="restart-button" aria-label="Recommencer la bataille">Recommencer</button>
+            <button id="record-btn" class="endgame-btn">Enregistrer</button>
+            <button id="replay-btn" class="endgame-btn">Rejouer</button>
+
+        </div>        
+
+        <div id="info">
+            <div id="score">Score: 0</div>
+            <div id="levens">Leven: 3</div>
+            <div id="timer">Time: 00:00</div>
+        </div>
+        
+        <div id="info-panel">
+            <div>Joueur : <span id="player-name">-</span></div>
+            <div>Score : <span id="score">0</span></div>
+            <div>Temps : <span id="timer">00:00</span></div>
+        </div>        
+
+
+        <button id="pause-btn" aria-label="Pause / Reprendre">&#10074;&#10074;</button>
+
+        <div id="mobile-controls" aria-label="Contrôles tactiles">
+            <div id="joystick" aria-label="Joystick de déplacement" role="application">
+                <div id="joystick-inner"></div>
+            </div>
+            <button id="btn-shoot" aria-label="Bouton de tir">Tirer</button>
+        </div>
+
+        <div id="tung-text">Tung Tung Tung Tung Sahuuuuh !</div>
+
+
+    </div>
+
+    <script>
+
+
+        // Au chargement de la page
+document.addEventListener('DOMContentLoaded', function() {
+    const nameScreen = document.getElementById('name-screen');
+    const mainMenu = document.getElementById('main-menu');
+    const startBtn = document.getElementById('start-game-btn');
+    const nameInput = document.getElementById('player-name-input');
+    
+    // Quand on clique sur "Commencer"
+    startBtn.addEventListener('click', function() {
+        if(nameInput.value.trim() === '') {
+            alert("Veuillez entrer un nom !");
+            return;
+        }
+        
+        // Cache l'écran de nom et montre le menu
+        nameScreen.style.display = 'none';
+        mainMenu.style.display = 'block';
+        
+        // Stocke le nom du joueur
+        window.playerName = nameInput.value.trim();
+    });
+    
+    // Permet aussi de valider avec Entrée
+    nameInput.addEventListener('keypress', function(e) {
+        if(e.key === 'Enter') {
+            startBtn.click();
+        }
+    });
+});
+
+        // variabelen et constante 
+ 
+
+(() => {
+
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        const startScreen = document.getElementById('start-screen');
+        const gameOverScreen = document.getElementById('endgame-overlay');
+        const finalScoreEl = document.getElementById('final-score');
+        const startButton = document.getElementById('start-button');
+        const restartButton = document.getElementById('restart-button');
+        const scoreEl = document.getElementById('score');
+        const levensEl = document.getElementById('levens');
+        const pauseBtn = document.getElementById('pause-btn');
+        const mobileControls = document.getElementById('mobile-controls');
+        const joystick = document.getElementById('joystick');
+        const joystickInner = document.getElementById('joystick-inner');
+        const btnShoot = document.getElementById('btn-shoot');
+        const tungText = document.getElementById('tung-text');
+
+        // geluid constanten
+
+        const shootSound = document.getElementById('shoot-sound');
+        const explosionSound = document.getElementById('explosion-sound');
+        const backgroundMusic = document.getElementById('background-music');
+        const crashSound = document.getElementById('crash-sound');
+        const soundMuteCheckbox = document.getElementById('sound_mute');
+        const soundVolumeSlider = document.getElementById('sound-volume');
+
+
+
+        //////////////////////////////////////////////////////////////
+
+        const nameOverlay = document.getElementById('name-overlay');
+        const nameInput = document.getElementById('name-input');
+        const nameSubmitBtn = document.getElementById('name-submit');
+        const playerNameDisplay = document.getElementById('player-name');
+        const scoreDisplay = document.getElementById('score');
+        const timerDisplay = document.getElementById('timer');
+
+        const endgameMessage = document.getElementById('endgame-message');
+        const recordBtn = document.getElementById('record-btn');
+        const replayBtn = document.getElementById('replay-btn');
+        const scoreTbody = document.getElementById('score-tbody');        
+
+        ///////////////////////////////////////////////////////////////
+
+        // update chekbox
+
+        if (!soundMuteCheckbox.checked) {
+            soundVolumeSlider.disabled = true; // Désactive le slider si le son est coupé
+        } else {
+            soundVolumeSlider.disabled = false; // Active le slider si le son est activé
+        }
+
+        // update geluid toetstel 
+
+        if (soundVolumeSlider) {
+            soundVolumeSlider.addEventListener('input', () => {
+                const volume = soundVolumeSlider.value;
+                backgroundMusic.volume = volume;
+                shootSound.volume = volume;
+                explosionSound.volume = volume;
+                crashSound.volume = volume; // Met à jour le volume du son de crash
+            });
+        }
+
+        soundVolumeSlider.addEventListener('input', () => {
+            const volume = soundVolumeSlider.value;
+            backgroundMusic.volume = volume;
+            shootSound.volume = volume;
+            explosionSound.volume = volume;
+            crashSound.volume = volume; // Met à jour le volume du son de crash
+        });
+
+
+        // Initialisatie van geluid 
+
+        soundVolumeSlider.value = 0.5; // Valeur par défaut
+        backgroundMusic.volume = soundVolumeSlider.value;
+        backgroundMusic.loop = true; // Boucle la musique de fond
+        soundVolumeSlider.disabled = !soundMuteCheckbox.checked; // Désactive le slider si le son est coupé
+        // Ne lancer la musique qu'en fonction de l'état de la checkbox
+        if (soundMuteCheckbox.checked) {
+            backgroundMusic.play();
+        }
+
+        soundMuteCheckbox.addEventListener('change', () => {
+            if (soundMuteCheckbox.checked) {
+                soundVolumeSlider.disabled = false;
+                backgroundMusic.volume = soundVolumeSlider.value;
+                backgroundMusic.play();
+            } else {
+                soundVolumeSlider.disabled = true;
+                backgroundMusic.pause();
+            }
+        });
+
+
+        // spel variabelen 
+
+        let width, height;
+        let animationFrameId;
+        let gameRunning = false;
+        let paused = false;
+
+        let score = 0;
+        let levens = 3;
+
+
+        let startTime;
+        let timerInterval;
+        let playerName = '';
+
+        // Storage key for scores
+        const STORAGE_KEY = 'Shooting-Scores';
+        
+        
+
+        const playerSize = 40;
+        const playerSpeed = 8;
+        let player = {
+            x: 0, y: 0,
+            width: playerSize, height: playerSize,
+            speed: playerSpeed,
+            lasers: [],
+            canShoot: true,
+            shootCooldown: 280,
+        };
+
+        const keys = { left: false, right: false, up: false, down: false, shoot: false };
+
+        let enemies = [];
+        let enemySpawnInterval;
+        const enemySize = 100;
+        const enemySpawnTime = 900;
+
+        let particles = [];
+
+        let joystickActive = false;
+        let joystickStart = { x: 0, y: 0 };
+        let joystickPos = { x: 0, y: 0 };
+
+
+        // geluid tonen 
+        function playSound(sound) {
+            sound.currentTime = 0; // Rewind to the start
+            sound.play();
+        }
+
+        // Resize & Setup canvas
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width * devicePixelRatio;
+            canvas.height = height * devicePixelRatio;
+            canvas.style.width = width + "px";
+            canvas.style.height = height + "px";
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.scale(devicePixelRatio, devicePixelRatio);
+        }
+        window.addEventListener("resize", resize);
+
+
+
+
+        // insteling voor de speler 
+
+        let selectedCharacter = 1;
+
+        const playerImage = new Image();
+
+        playerImage.src = 'brayane.png';
+
+
+        // veranderen van caractere
+
+        window.selectCharacter = (character) => {
+            selectedCharacter = character;
+            if (character === 1) {
+                playerImage.src = 'brayane.png';
+            } else if (character === 2) {
+                playerImage.src = 'img2.png';
+            } else if (character === 3) {
+                playerImage.src = 'img3.png';
+            }
+        };
+
+        // Function to draw the player with scaling
+        function drawPlayer() {
+            const pX = player.x, pY = player.y;
+            const scale = 2; // scale player image
+            ctx.drawImage(playerImage, pX, pY, player.width * scale, player.height * scale);
+        }
+
+
+
+        // schiet projectile 
+
+        class Laser {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.width = 5;
+                this.height = 20;
+                this.color = "#d45111";
+                this.speed = 12;
+                this.active = true;
+            }
+            update() {
+                this.y -= this.speed;
+                if (this.y + this.height < 0) this.active = false;
+            }
+
+            draw() {
+                ctx.shadowColor = "#f4511e";
+                ctx.shadowBlur = 20;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.roundRect(this.x, this.y, this.width, this.height, 3);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        // Add roundRect polyfill CanvasRenderingContext2D if missing
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+                if (w < 2 * r) r = w / 2;
+                if (h < 2 * r) r = h / 2;
+                this.beginPath();
+                this.moveTo(x + r, y);
+                this.arcTo(x + w, y, x + w, y + h, r);
+                this.arcTo(x + w, y + h, x, y + h, r);
+                this.arcTo(x, y + h, x, y, r);
+                this.arcTo(x, y, x + w, y, r);
+                this.closePath();
+                return this;
+            };
+        }
+
+
+        // bombardilo crocodilo  opmaakt
+
+        class Enemy {
+            constructor() {
+                this.radius = enemySize / 4; // Réduire la taille de l'ennemi
+                this.x = Math.random() * (width - enemySize) + this.radius;
+                this.y = -enemySize * 1.3;
+                this.speed = 1.8 + Math.random() * 1.5;
+                this.hopAmplitude = 10 + Math.random() * 7;
+                this.hopSpeed = 0.05 + Math.random() * 0.05;
+                this.color = "#2e7d32"; 
+                this.eyeColor = "#a5d6a7";
+                this.active = true;
+                this.hp = 1;
+                this.age = 0;
+            }
+
+            update() {
+                this.y += this.speed;
+                this.age++;
+                if (this.y - this.radius > height) this.active = false;
+            }
+
+            // om te tekenen 
+
+            draw() {
+                const wobble = Math.sin(this.age * this.hopSpeed) * this.hopAmplitude;
+                const cX = this.x, cY = this.y;
+
+                // ijzer kleur voor de buik 
+
+                const gradient = ctx.createLinearGradient(cX - 20, cY - 15, cX + 20, cY + 15); 
+                gradient.addColorStop(0, "#4e342e");   // bronze foncé
+                gradient.addColorStop(0.5, "#a1887f"); // bronze clair
+                gradient.addColorStop(1, "#3e2723");   // cuivre sombre
+
+                ctx.fillStyle = gradient;
+                ctx.shadowColor = "#795548";
+                ctx.shadowBlur = 12;
+
+                // buik als vliegthuig
+                ctx.beginPath();
+                ctx.moveTo(cX - 20, cY); // Réduire la taille
+                ctx.bezierCurveTo(cX - 30, cY - 12.5, cX + 30, cY - 12.5, cX + 20, cY); // Réduire la taille
+                ctx.bezierCurveTo(cX + 15, cY + 12.5, cX - 15, cY + 12.5, cX - 20, cY); // Réduire la taille
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                // === hoof aligator die chiet ===
+                ctx.fillStyle = "#33691e";
+                ctx.beginPath();
+                ctx.moveTo(cX - 20, cY);
+                ctx.lineTo(cX - 32.5, cY - 6); // Réduire la taille
+                ctx.lineTo(cX - 32.5, cY + 6); // Réduire la taille
+                ctx.closePath();
+                ctx.fill();
+
+                // tanden
+                ctx.fillStyle = "#fff";
+                for (let i = -6; i <= 6; i += 3) { // Réduire la taille
+                    ctx.beginPath();
+                    ctx.moveTo(cX - 32.5 + i, cY + 3);
+                    ctx.lineTo(cX - 31.5 + i, cY);
+                    ctx.lineTo(cX - 30.5 + i, cY + 3);
+                    ctx.fill();
+                }
+
+                // === vlieg ===
+                ctx.fillStyle = "#90a4ae";
+                ctx.beginPath();
+                ctx.moveTo(cX - 12.5, cY - 2.5); // Réduire la taille
+                ctx.lineTo(cX - 35, cY - 17.5); // Réduire la taille
+                ctx.lineTo(cX - 7.5, cY - 7.5); // Réduire la taille
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(cX + 12.5, cY - 2.5); // Réduire la taille
+                ctx.lineTo(cX + 35, cY - 17.5); // Réduire la taille
+                ctx.lineTo(cX + 7.5, cY - 7.5); // Réduire la taille
+                ctx.fill();
+
+                // === motor ===
+                const propellerAngle = this.age * 0.3;
+                const drawPropeller = (x, y) => {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(propellerAngle);
+                    ctx.strokeStyle = "#212121";
+                    ctx.lineWidth = 3;
+                    for (let i = 0; i < 4; i++) {
+                        ctx.rotate(Math.PI / 2);
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.lineTo(8, 0); // Réduire la taille
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                };
+                drawPropeller(cX - 35, cY - 17.5); // Réduire la taille
+                drawPropeller(cX + 35, cY - 17.5); // Réduire la taille
+
+                // === ogen ===
+                ctx.fillStyle = "#aed581";
+                ctx.beginPath();
+                ctx.ellipse(cX - 5, cY - 5, 4, 6, 0, 0, Math.PI * 2); // Réduire la taille
+                ctx.ellipse(cX + 5, cY - 5, 4, 6, 0, 0, Math.PI * 2); // Réduire la taille
+                ctx.fill();
+
+                // circle voor oge 
+                ctx.fillStyle = "#1b5e20";
+                const pupilOffsetX = Math.sin(this.age * this.hopSpeed * 3) * 1; // Réduire le mouvement
+                ctx.beginPath();
+                ctx.ellipse(cX - 5 + pupilOffsetX / 2, cY - 5, 2, 3, 0, 0, Math.PI * 2); // Réduire la taille
+                ctx.ellipse(cX + 5 + pupilOffsetX / 3, cY - 5, 2, 3, 0, 0, Math.PI * 2); // Réduire la taille
+                ctx.fill();
+            }
+        }
+
+
+
+
+        // voor geen crash bij de crash  :)
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.radius = Math.random() * 4 + 1.5;
+                this.color = color;
+                this.speedX = (Math.random() - 0.5) * 5;
+                this.speedY = (Math.random() - 0.5) * 5;
+                this.life = 30 + Math.random() * 35;
+                this.opacity = 1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.opacity -= 1 / this.life;
+                this.radius *= 0.92;
+                if (this.radius < 0.1) this.radius = 0.1;
+                this.life--;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.fillStyle = `rgba(46, 125, 50, ${this.opacity.toFixed(2)})`;
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 13;
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+
+        //de refresh van lazer om de positie de weten 
+
+        function updateLasers() {
+            player.lasers.forEach((laser, i) => {
+                laser.update();
+                if (!laser.active) {
+                    player.lasers.splice(i, 1);
+                    return;
+                }
+                enemies.forEach((enemy, eIndex) => {
+                    if (enemy.active && circleRectCollision(enemy.x, enemy.y, enemy.radius, laser.x, laser.y, laser.width, laser.height)) {
+                        enemy.hp--;
+                        laser.active = false;
+                        if (enemy.hp <= 0) {
+                            enemy.active = false;
+                            createExplosion(enemy.x, enemy.y);
+                            playSound(explosionSound); // Joue le son d'explosion
+                            score += 35;
+                        }
+                    }
+                });
+            });
+        }
+
+        //  de projectil colision anders oplossing van de rash
+
+        function circleRectCollision(cx, cy, radius, rx, ry, rw, rh) {
+            const nearestX = Math.max(rx, Math.min(cx, rx + rw));
+            const nearestY = Math.max(ry, Math.min(cy, ry + rh));
+            const dx = cx - nearestX;
+            const dy = cy - nearestY;
+            return dx * dx + dy * dy < radius * radius;
+        }
+
+
+        // om de bombardilo croquodilo de weten
+
+        function updateEnemies() {
+            enemies.forEach((enemy, i) => {
+                enemy.update();
+                if (!enemy.active) {
+                    enemies.splice(i, 1);
+                    return;
+                }
+                if (rectCircleCollision(player.x, player.y, player.width, player.height, enemy.x, enemy.y, enemy.radius)) {
+                    enemies.splice(i, 1);
+                    levens--;
+                    playSound(crashSound); // Joue le son de crash
+                    createExplosion(enemy.x, enemy.y);
+                    playScreenShake();
+                    if (levens <= 0) endGame();
+                }
+            });
+        }
+
+        //  de crash stopen  15uur 18
+
+        function rectCircleCollision(rx, ry, rw, rh, cx, cy, cr) {
+            const nearestX = Math.max(rx, Math.min(cx, rx + rw));
+            const nearestY = Math.max(ry, Math.min(cy, ry + rh));
+            const dx = cx - nearestX;
+            const dy = cy - nearestY;
+            return dx * dx + dy * dy < cr * cr;
+        }
+
+        function createExplosion(x, y) {
+            for (let i = 0; i < 20; i++) {
+                particles.push(new Particle(x, y, "#4caf50"));
+            }
+        }
+
+        function updateParticles() {
+            particles.forEach((p, i) => {
+                p.update();
+                if (p.life <= 0 || p.opacity <= 0) particles.splice(i, 1);
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.save();
+            applyScreenShake();
+
+            drawPlayer();
+            player.lasers.forEach((l) => l.draw());
+            enemies.forEach((e) => e.draw());
+            particles.forEach((p) => p.draw());
+
+            ctx.restore();
+
+            scoreEl.textContent = `Score: ${score}`;
+            levensEl.textContent = `leven: ${levens}`;
+        }
+
+        function update() {
+            if (!gameRunning || paused) return;
+            movePlayer();
+            updateLasers();
+            updateEnemies();
+            updateParticles();
+        }
+
+
+        // voor de bewegin met op mobile  of toetsenboord
+        function movePlayer() {
+            if (joystickActive) {
+                player.x += joystickPos.x * player.speed;
+                player.y += joystickPos.y * player.speed;
+            } else {
+                if (keys.left) player.x -= player.speed;
+                if (keys.right) player.x += player.speed;
+                if (keys.up) player.y -= player.speed;
+                if (keys.down) player.y += player.speed;
+            }
+            player.x = Math.min(Math.max(0, player.x), width - player.width);
+            player.y = Math.min(Math.max(0, player.y), height - player.height);
+        }
+
+        // Show "Tung Tung Tung Tung Sahuuuuh !" 
+
+        function showTungText(x, y) {
+            tungText.style.left = (x - tungText.clientWidth / 2) + "px";
+            tungText.style.top = (y - 40) + "px";
+            tungText.style.opacity = "1";
+            tungText.style.animation = "none";
+            // Trigger reflow for restart animation
+            tungText.offsetHeight;
+            tungText.style.animation = null;
+            setTimeout(() => (tungText.style.opacity = "0"), 900);
+        }
+
+        //schieten
+
+        function tryToShoot() {
+            if (!gameRunning || paused) return;
+            if (!player.canShoot) return;
+            if (!keys.shoot) return;
+            const laserX = player.x + player.width ;
+            const laserY = player.y - 14;
+            player.lasers.push(new Laser(laserX, laserY));
+            // Affiche le texte "Tung Tung Tung Tung Sahuuuuh !" à la position du laser
+            player.canShoot = false;
+            showTungText(laserX + 3, laserY);
+
+            playSound(shootSound); // Joue le son de tir
+            
+            setTimeout(() => (player.canShoot = true), player.shootCooldown);
+        }
+
+        //enemie startten 
+        function startEnemySpawn() {
+            enemySpawnInterval = setInterval(() => {
+                if (!gameRunning || paused) return;
+                if (enemies.length < 7) enemies.push(new Enemy());
+            }, enemySpawnTime);
+        }
+
+        //stopen
+        function stopEnemySpawn() {
+            clearInterval(enemySpawnInterval);
+        }
+
+        function gameLoop() {
+            update();
+            draw();
+            if (gameRunning && !paused) animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+
+        //spel starten 
+        function startGame() {
+            resize();
+            playerNameDisplay.textContent = playerName;
+            startScreen.style.display = "none";
+            gameOverScreen.style.display = "none";
+            canvas.style.display = "block";
+            mobileControls.style.display = window.innerWidth <= 600 ? "flex" : "none";
+            paused = false;
+            gameRunning = true;
+
+                startTimer();
+
+            score = 0;
+            levens = 3;
+            player.x = width / 2 - player.width / 2;
+            player.y = height - player.height - 20;
+            player.lasers = [];
+            enemies = [];
+            particles = [];
+            keys.shoot = false;
+
+            startEnemySpawn();
+            gameLoop();
+
+            // Vérifie l'état de la checkbox avant de jouer la musique
+            if (soundMuteCheckbox.checked) {
+                backgroundMusic.play(); // Joue la musique de fond seulement si le son est activé
+                
+            }
+
+            pauseBtn.textContent = "❚❚";
+            pauseBtn.setAttribute("aria-label", "Pause");
+        }
+
+        //einde 
+
+        function endGame() 
+        {
+            gameRunning = false;
+            gameEnded = true;
+            stopEnemySpawn();
+            cancelAnimationFrame(animationFrameId);
+            canvas.style.display = "none";
+            finalScoreEl.textContent = score;
+            gameOverScreen.style.display = "block";
+
+            clearInterval(gameInterval);
+            stopTimer();
+            endgameMessage.textContent = `Vous avez terminé, ${playerName} ! Votre score est de ${score} et vous avez fait ${timerDisplay.textContent}.`;
+            gameOverScreen.style.display = 'flex';            
+        }
+
+
+        //opnieuw starten 
+        function restartGame() {
+            gameOverScreen.style.display = "none";
+            playerName = nameInput.value.trim() || "Joueur";
+            playerNameDisplay.textContent = playerName;
+            score = 0;
+            levens = 3;
+            player.x = width / 2 - player.width / 2;
+            player.y = height - player.height - 20;
+            player.lasers = [];
+            enemies = [];
+            particles = [];
+
+            startGame();
+        }
+
+        //pause 
+        function togglePause() {
+            if (!gameRunning) return;
+            paused = !paused;
+            if (paused) {
+                pauseBtn.textContent = "▶";
+                pauseBtn.setAttribute("aria-label", "Reprendre");
+                // son stop
+
+                backgroundMusic.pause();
+            } else {
+                pauseBtn.textContent = "❚❚";
+                pauseBtn.setAttribute("aria-label", "Pause");
+                animationFrameId = requestAnimationFrame(gameLoop);
+                // son reprend
+                        if (soundMuteCheckbox.checked) {           
+                          backgroundMusic.play();
+                        }
+            }
+        }
+
+        function restartGame() {
+            gameOverScreen.style.display = "none";
+            startGame();
+        }
+
+
+
+
+
+        let shakeTime = 0;
+        const shakeIntensity = 5;
+
+        function playScreenShake(duration = 220) {
+            shakeTime = duration;
+        }
+
+        function applyScreenShake() {
+            if (shakeTime > 0) {
+                const dx = (Math.random() - 0.5) * shakeIntensity;
+                const dy = (Math.random() - 0.5) * shakeIntensity;
+                ctx.translate(dx, dy);
+                shakeTime -= 16.66;
+            }
+        }
+
+       // Toetsenbord controleren met switch-keuze
+
+        window.addEventListener("keydown", (e) => {
+            if (!gameRunning) return;
+            switch (e.key) {
+                case "ArrowLeft":
+                case "q":
+                case "Q":
+                    keys.left = true;
+                    break;
+                case "ArrowRight":
+                case "d":
+                case "D":
+                    keys.right = true;
+                    break;
+                case "ArrowUp":
+                case "z":
+                case "Z":
+                    keys.up = true;
+                    break;
+                case "ArrowDown":
+                case "s":
+                case "S":
+                    keys.down = true;
+                    break;
+                case "b":
+                case "B":
+                    // Achtergrondmuziek aan/uit zetten
+                    if (backgroundMusic.paused) {
+                        if (soundMuteCheckbox.checked) {
+                            backgroundMusic.play();
+                        }
+                    } else {
+                        backgroundMusic.pause();
+                    }
+                    break;
+
+                    // voor de snelheid van de speler (vermenigvuldig de snelheid ×2 wanneer de toets X wordt ingedrukt + richtingstoets)
+
+                case "x":
+                case "X":
+                    player.speed = playerSpeed * 2; // Verdubbelt de snelheid van de speler
+                    break;
+
+                    // voor de normale snelheid van de speler (zet de snelheid terug wanneer toets C wordt ingedrukt)
+
+                case "c":
+                case "C":
+                    player.speed = playerSpeed; // Zet de snelheid van de speler terug naar normaal
+                    break;
+
+                    // voor de snelheid van de speler (deel de snelheid door 2 wanneer toets V wordt ingedrukt + richtingstoets)
+                case "v":
+                case "V":
+                    player.speed = playerSpeed / 2; // Verlaagt de snelheid van de speler met de helft
+                    break;
+
+                    // wanneer Shift wordt ingedrukt + richtingstoets → verhoog de snelheid geleidelijk, en terug normaal bij loslaten
+                case "Shift":
+                case "ShiftLeft":
+                case "ShiftRight":
+                    player.speed = playerSpeed * 3; // Verhoogt de snelheid van de speler
+                    player.shootCooldown = 140; // Verkort de herlaadtijd voor schieten
+                    keys.shoot = true; // Laat schieten toe bij het ingedrukt houden van Shift
+                    break;
+
+                case " ":
+                case "Enter":
+                    keys.shoot = true;
+                    tryToShoot();
+                    break;
+                case "p":
+                case "P":
+                case "Escape":
+                    togglePause();
+                    break;
+            }
+        });
+
+
+        // om de swicht te annuleren als de toetsenboard word niet meer ingedruken 
+
+        window.addEventListener("keyup", (e) => {
+            if (!gameRunning) return;
+            switch (e.key) {
+                case "ArrowLeft":
+                case "q":
+                case "Q":
+                    keys.left = false;
+                    break;
+                case "ArrowRight":
+                case "d":
+                case "D":
+                    keys.right = false;
+                    break;
+                case "ArrowUp":
+                case "z":
+                case "Z":
+                    keys.up = false;
+                    break;
+                case "ArrowDown":
+                case "s":
+                case "S":
+                    keys.down = false;
+                    break;
+
+                    // om de snelheid van de speler terug normaal te zetten wanneer Shift wordt losgelaten
+                case "Shift":
+                case "ShiftLeft":
+                case "ShiftRight":
+                    player.speed = playerSpeed; // Zet de snelheid van de speler terug naar normaal
+                    player.shootCooldown = 280; // Zet de herlaadtijd terug naar normaal
+                    keys.shoot = false; // Stopt met schieten wanneer Shift wordt losgelaten
+                    break;
+
+                case " ":
+                case "Enter":
+                    keys.shoot = false;
+                    break;
+            }
+        });
+
+
+
+        // muis schieten 
+        canvas.addEventListener("mousedown", () => {
+            keys.shoot = true;
+            tryToShoot();
+        });
+        canvas.addEventListener("mouseup", () => {
+            keys.shoot = false;
+        });
+        canvas.addEventListener(
+            "touchstart",
+            (e) => {
+                e.preventDefault();
+                keys.shoot = true;
+                tryToShoot();
+            },
+            { passive: false }
+        );
+        canvas.addEventListener(
+            "touchend",
+            (e) => {
+                e.preventDefault();
+                keys.shoot = false;
+            },
+            { passive: false }
+        );
+
+        // Pause button 
+        pauseBtn.addEventListener("click", togglePause);
+        pauseBtn.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                togglePause();
+            }
+        });
+
+        // Start en restart buttons
+        startButton.addEventListener("click", startGame);
+        restartButton.addEventListener("click", restartGame);
+
+        // Joystick mobile controlers
+
+        joystick.addEventListener(
+            "touchstart",
+            (e) => {
+                e.preventDefault();
+                joystickActive = true;
+                const touch = e.targetTouches[0];
+                joystickStart.x = touch.clientX;
+                joystickStart.y = touch.clientY;
+                joystickPos.x = 0;
+                joystickPos.y = 0;
+                moveJoystickInner(0, 0);
+            },
+            { passive: false }
+        );
+        joystick.addEventListener(
+            "touchmove",
+            (e) => {
+                e.preventDefault();
+                if (!joystickActive) return;
+                const touch = e.targetTouches[0];
+                let dx = touch.clientX - joystickStart.x;
+                let dy = touch.clientY - joystickStart.y;
+                const maxDist = 30;
+                const dist = Math.min(maxDist, Math.sqrt(dx * dx + dy * dy));
+                const angle = Math.atan2(dy, dx);
+                dx = dist * Math.cos(angle);
+                dy = dist * Math.sin(angle);
+                joystickPos.x = dx / maxDist;
+                joystickPos.y = dy / maxDist;
+                moveJoystickInner(dx, dy);
+            },
+            { passive: false }
+        );
+        joystick.addEventListener(
+            "touchend",
+            (e) => {
+                e.preventDefault();
+                joystickActive = false;
+                joystickPos.x = 0;
+                joystickPos.y = 0;
+                moveJoystickInner(0, 0);
+            },
+            { passive: false }
+        );
+        function moveJoystickInner(x, y) {
+            joystickInner.style.left = 20 + x + "px";
+            joystickInner.style.top = 20 + y + "px";
+        }
+
+        btnShoot.addEventListener(
+            "touchstart",
+            (e) => {
+                e.preventDefault();
+                keys.shoot = true;
+                tryToShoot();
+            },
+            { passive: false }
+        );
+        btnShoot.addEventListener(
+            "touchend",
+            (e) => {
+                e.preventDefault();
+                keys.shoot = false;
+            },
+            { passive: false }
+        );
+
+        resize();
+        startScreen.style.display = "block";
+
+
+
+
+              
+  // Update score display
+  function updateScore() {
+    scoreDisplay.textContent = score;
+  }
+
+   // Timer functions
+  function updateTime(seconds) {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    timerDisplay.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  } 
+
+  function startTimer() {
+    startTime = Date.now();
+    timerInterval = setInterval(() => {
+      const elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+      updateTime(elapsedSeconds);
+    }, 1000);
+  }  
+
+
+    function stopTimer() {
+    clearInterval(timerInterval);
+  }
+
+    // Save the score in localStorage
+  function saveScore(name, score, time) {
+    let scores = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    scores.push({ name, score, time });
+    // Sort descending by score, then by time (ascending)
+    scores.sort((a,b) => b.score - a.score || parseTime(a.time) - parseTime(b.time));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(scores));
+    renderScoreboard();
+  }
+
+
+  // Parse time string "mm:ss" to seconds number
+  function parseTime(timeStr) {
+    const [m, s] = timeStr.split(':').map(Number);
+    return m*60 + s;
+  }
+
+   // Render scoreboard from localStorage
+  function renderScoreboard() {
+    let scores = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    scoreTbody.innerHTML = '';
+    if(scores.length === 0) {
+      scoreTbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#777">Aucun score enregistré</td></tr>';
+      return;
+    }
+    scores.forEach(({name, score, time}) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + sanitize(name) + '</td><td>' + score + '</td><td>' + time + '</td>';
+      scoreTbody.appendChild(tr);
+    });
+  }
+
+    // Validate name input and enable button
+  nameInput.addEventListener('input', () => {
+    nameSubmitBtn.disabled = !nameInput.value.trim();
+  });
+  // Start game on button
+  nameSubmitBtn.addEventListener('click', () => {
+    playerName = nameInput.value.trim();
+    if (!playerName) return;
+    nameOverlay.style.display = 'none';
+  });
+
+
+//   // Record button click handler
+//   recordBtn.addEventListener('click', () => {
+//     if (!gameEnded) return;
+//     saveScore(playerName, score, timerDisplay.textContent);
+//     gameOverScreen.style.display = 'none';
+//     // Show the name input overlay again for new game
+//     nameInput.value = '';
+//     nameSubmitBtn.disabled = true;
+//     nameOverlay.style.display = 'flex';
+//   });
+
+  // Enregistrer le score dans le stockage local
+recordBtn.addEventListener('click', () => {
+    if (!gameEnded) return; // Assurez-vous que le jeu est terminé
+
+    const scoreData = {
+        name: playerName, // Utilise le nom du joueur
+        score: score, // Utilise le score actuel
+        time: timerDisplay.textContent // Utilise le temps affiché
+    };
+
+    // Récupérer les scores existants ou initialiser un tableau vide
+    let scores = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    scores.push(scoreData); // Ajouter le nouveau score
+    // Trier les scores par score décroissant
+    scores.sort((a, b) => b.score - a.score);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(scores)); // Enregistrer les scores
+
+    // Mettre à jour le tableau des scores
+    renderScoreboard();
+
+    // Afficher un message de confirmation
+    alert(`Score enregistré !\nNom: ${playerName}\nScore: ${score}\nTemps: ${timerDisplay.textContent}`);
+});
+
+
+
+
+
+    function init() {
+    renderScoreboard();
+    nameOverlay.style.display = 'flex';
+    playerNameDisplay.textContent = '-';
+    scoreDisplay.textContent = '0';
+    timerDisplay.textContent = '00:00';
+    window.addEventListener('keydown', onKeyDown);
+  }
+  init();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ })();
+
+    
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
